@@ -10,6 +10,7 @@ const config: Core.Config.Middlewares = [
       origin: [
         'http://localhost:3000', // Next.js dev
         'http://localhost:1337', // Strapi admin
+        'https://study-abroad-client-teal.vercel.app',
         // Add production domain here, e.g.:
         // 'https://duhoc-hanquoc.vn',
       ],
