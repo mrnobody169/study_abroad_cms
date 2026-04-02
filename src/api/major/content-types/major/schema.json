@@ -1,0 +1,61 @@
+{
+    "kind": "collectionType",
+    "collectionName": "majors",
+    "info": {
+        "singularName": "major",
+        "pluralName": "majors",
+        "displayName": "Major",
+        "description": "Academic majors / fields of study"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "name",
+            "required": true
+        },
+        "description": {
+            "type": "richtext",
+            "required": true
+        },
+        "category": {
+            "type": "enumeration",
+            "enum": [
+                "engineering",
+                "humanities",
+                "business",
+                "arts",
+                "sciences",
+                "medicine",
+                "language",
+                "other"
+            ],
+            "required": true,
+            "default": "other"
+        },
+        "averageTuition": {
+            "type": "integer"
+        },
+        "careerProspects": {
+            "type": "richtext"
+        },
+        "schools": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::school.school",
+            "mappedBy": "majors"
+        },
+        "seo": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.seo"
+        }
+    }
+}

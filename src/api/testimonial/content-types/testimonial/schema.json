@@ -1,0 +1,76 @@
+{
+    "kind": "collectionType",
+    "collectionName": "testimonials",
+    "info": {
+        "singularName": "testimonial",
+        "pluralName": "testimonials",
+        "displayName": "Testimonial",
+        "description": "Student success stories"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "studentName": {
+            "type": "string",
+            "required": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "studentName",
+            "required": true
+        },
+        "visaType": {
+            "type": "enumeration",
+            "enum": [
+                "D4-1",
+                "D2",
+                "D4-7",
+                "other"
+            ],
+            "required": true,
+            "default": "D4-1"
+        },
+        "schoolName": {
+            "type": "string",
+            "required": true
+        },
+        "yearEnrolled": {
+            "type": "integer",
+            "required": true
+        },
+        "story": {
+            "type": "richtext",
+            "required": true
+        },
+        "quote": {
+            "type": "text",
+            "maxLength": 500
+        },
+        "photo": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "proofImage": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "featured": {
+            "type": "boolean",
+            "default": false,
+            "required": true
+        },
+        "seo": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.seo"
+        }
+    }
+}

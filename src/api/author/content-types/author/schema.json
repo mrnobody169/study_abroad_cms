@@ -1,0 +1,56 @@
+{
+    "kind": "collectionType",
+    "collectionName": "authors",
+    "info": {
+        "singularName": "author",
+        "pluralName": "authors",
+        "displayName": "Author",
+        "description": "Counselors and content authors for E-E-A-T"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "name",
+            "required": true
+        },
+        "role": {
+            "type": "string",
+            "required": true
+        },
+        "bio": {
+            "type": "richtext",
+            "required": true
+        },
+        "avatar": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images"
+            ]
+        },
+        "experienceYears": {
+            "type": "integer",
+            "required": true,
+            "min": 0
+        },
+        "certifications": {
+            "type": "text"
+        },
+        "linkedinUrl": {
+            "type": "string"
+        },
+        "seo": {
+            "type": "component",
+            "repeatable": false,
+            "component": "shared.seo"
+        }
+    }
+}

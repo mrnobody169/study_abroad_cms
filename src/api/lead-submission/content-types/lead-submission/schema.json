@@ -1,0 +1,67 @@
+{
+    "kind": "collectionType",
+    "collectionName": "lead_submissions",
+    "info": {
+        "singularName": "lead-submission",
+        "pluralName": "lead-submissions",
+        "displayName": "Lead Submission",
+        "description": "Consultation requests from website visitors"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "fullName": {
+            "type": "string",
+            "required": true
+        },
+        "phone": {
+            "type": "string",
+            "required": true
+        },
+        "email": {
+            "type": "email"
+        },
+        "desiredService": {
+            "type": "string"
+        },
+        "desiredSchool": {
+            "type": "string"
+        },
+        "currentGPA": {
+            "type": "decimal"
+        },
+        "message": {
+            "type": "text"
+        },
+        "source": {
+            "type": "enumeration",
+            "enum": [
+                "homepage",
+                "school-page",
+                "blog",
+                "service-page",
+                "contact",
+                "tool"
+            ],
+            "required": true,
+            "default": "homepage"
+        },
+        "sourcePage": {
+            "type": "string"
+        },
+        "status": {
+            "type": "enumeration",
+            "enum": [
+                "new",
+                "contacted",
+                "qualified",
+                "converted",
+                "closed"
+            ],
+            "required": true,
+            "default": "new"
+        }
+    }
+}
